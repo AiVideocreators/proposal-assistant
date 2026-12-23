@@ -12,7 +12,7 @@ enabled = true
 [[d1_databases]]
 binding = "DB"
 database_name = "proposal-assistant"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "3138ba1e-1248-418d-8259-c85a7181828c"
 
 [vars]
 PAYSTACK_PLAN_NGN = "REPLACE_WITH_NGN_PLAN_CODE"
