@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F3FD0">
+<meta name="description" content="Check if a freelance job is worth your time, then send a proposal that sounds like you.">
+<title>Proposal Assistant: win more freelance jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Proposal Assistant home">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Proposal Assistant</span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Main" hidden>
+      <button class="tab" data-view="workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Write</span></button>
+      <button class="tab" data-view="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Tracker</span><b id="due" class="dot" hidden></b></button>
+      <button class="tab" data-view="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg><span>Profile</span></button>
+    </nav>
+    <button id="plan" class="pill" hidden></button>
+  </div>
+</header>
+
+<main>
+  <!-- Sign in / sign up -->
+  <section id="auth" class="view hero" hidden>
+    <div class="hero-copy">
+      <h1>Know which jobs to chase. Send proposals that get replies.</h1>
+      <ul class="perks">
+        <li><strong>Fit score before you apply.</strong> Skip vague, underpaid and risky jobs in seconds.</li>
+        <li><strong>A proposal in your voice.</strong> Built from your skills and past results, not a template.</li>
+        <li><strong>A tracker that reminds you.</strong> See which proposals got replies and when to follow up.</li>
+      </ul>
+      <div class="demo card" aria-hidden="true">
+        <div id="demoGauge"></div>
+        <div><span class="tag good">Apply</span><p>Clear scope, budget matches the work, client has a payment history.</p></div>
+      </div>
+    </div>
+    <form id="authForm" class="card auth-card">
+      <h2 id="authTitle">Create your free account</h2>
+      <p class="muted" id="authSub">5 free proposals. No card needed.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" required>
+      <label for="pw">Password <span class="muted">(8+ characters)</span></label>
+      <input id="pw" type="password" autocomplete="new-password" minlength="8" required>
+      <label class="check"><input type="checkbox" id="showPw"> Show password</label>
+      <button id="authBtn" class="btn btn-primary btn-lg" type="submit">Create free account</button>
+      <p id="authMsg" class="status" role="status"></p>
+      <p class="switch"><span id="switchText">Already have an account?</span> <button id="switchBtn" class="link" type="button">Log in</button></p>
+    </form>
+  </section>
+
+  <!-- Write -->
+  <section id="workspace" class="view work" hidden>
+    <div class="col-in">
+      <div id="nudge" class="alert info" hidden>
+        <span>Add your services and past results first, so proposals sound like you.</span>
+        <button class="btn btn-small" data-go="profile">Set up profile</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Paste the job post</h2><button id="sample" class="link" type="button">Try a sample</button></div>
+        <textarea id="job" rows="12" placeholder="Copy the full job description from Upwork, Fiverr or anywhere else. Include the budget and any screening questions."></textarea>
+        <details class="opts">
+          <summary>Options</summary>
+          <div class="row">
+            <div class="field"><label for="length">Length</label>
+              <select id="length"><option value="short">Short (~120 words)</option><option value="medium" selected>Medium (~180 words)</option><option value="long">Long (~280 words)</option></select></div>
+            <div class="field"><label for="angle">Style</label>
+              <select id="angle"><option value="balanced">Balanced</option><option value="results">Lead with results</option><option value="question">Lead with a question</option><option value="friendly">Warm and personal</option></select></div>
+          </div>
+        </details>
+        <button id="go" class="btn btn-primary btn-lg">Check fit and write proposal</button>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </div>
+    <div id="out" class="col-out">
+      <div id="empty" class="card empty">
+        <h2>What you will get</h2>
+        <ul class="perks small">
+          <li><strong>Fit score out of 10</strong> with a clear apply, maybe or skip call.</li>
+          <li><strong>Warning signs</strong> such as vague scope, low budget or off-platform payment.</li>
+          <li><strong>A short proposal</strong> in your voice, ready to copy.</li>
+          <li><strong>Answers to screening questions</strong> and smart questions to ask.</li>
+        </ul>
+      </div>
+      <div id="loading" class="card" hidden aria-live="polite">
+        <div class="sk sk-big"></div><div class="sk"></div><div class="sk"></div><div class="sk short"></div>
+        <p id="loadMsg" class="muted center"></p>
+      </div>
+      <div id="result" class="card" hidden></div>
+    </div>
+  </section>
+
+  <!-- Tracker -->
+  <section id="tracker" class="view" hidden>
+    <div id="stats" class="stats"></div>
+    <div id="chips" class="chips" role="group" aria-label="Filter proposals"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile" class="view" hidden>
+    <div class="card narrow">
+      <div class="card-head"><h2>Your profile</h2><span id="strengthTxt" class="muted"></span></div>
+      <div class="meter" aria-hidden="true"><i id="strength"></i></div>
+      <p class="muted">Saved to your account and used in every proposal. Specific results make proposals win.</p>
+      <label for="pName">Your name</label><input id="pName" autocomplete="name">
+      <label for="pBiz">Business name <span class="muted">(optional)</span></label><input id="pBiz">
+      <label for="pSite">Website or portfolio link</label><input id="pSite" inputmode="url">
+      <label for="pServices">Services you offer</label><textarea id="pServices" rows="3" placeholder="Shopify store design, email marketing, SEO..."></textarea>
+      <label for="pWork">Past work and results</label><textarea id="pWork" rows="5" placeholder="Rebuilt a skincare Shopify store. Conversion rate went from 1.1% to 2.4% in 6 weeks."></textarea>
+      <label for="pTone">Tone</label><input id="pTone" placeholder="Friendly, confident, direct">
+      <label for="pSamples">Proposals that won you jobs <span class="muted">(optional)</span></label><textarea id="pSamples" rows="6" placeholder="Paste 1 to 3. We copy your voice, not the content."></textarea>
+      <button id="saveProfile" class="btn btn-primary btn-lg">Save profile</button>
+      <p id="saved" class="status" role="status"></p>
+      <hr>
+      <p class="muted" id="acctLine"></p>
+      <button id="logout" class="btn">Log out</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="paywall">
+  <h2 id="pwTitle">Upgrade to Pro</h2>
+  <p class="price" id="pwPrice"></p>
+  <ul class="perks small">
+    <li>Up to 150 proposals every month</li>
+    <li>Full fit checks and screening answers</li>
+    <li>Tracker with follow-up reminders</li>
+    <li>Cancel any time</li>
+  </ul>
+  <button id="pay" class="btn btn-primary btn-lg">Subscribe with Paystack</button>
+  <button id="closePay" class="btn btn-lg ghost">Not now</button>
+  <p id="payMsg" class="status" role="status"></p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+name = "proposal-assistant"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "proposal-assistant"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[vars]
+PAYSTACK_PLAN_NGN = "REPLACE_WITH_NGN_PLAN_CODE"
+PAYSTACK_PLAN_USD = "REPLACE_WITH_USD_PLAN_CODE"
